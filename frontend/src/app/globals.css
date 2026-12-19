@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ReferLoop design tokens (from the Referloop design system).
+   Semantic variables switch automatically between light and dark. */
+:root {
+  /* Palette aligned with the ReferLoop AI Studio reference (indigo accent, slate neutrals) */
+  --rl-primary: #4338ca;
+  --rl-on-primary: #ffffff;
+  --rl-primary-container: #e0e7ff;
+  --rl-secondary: #4338ca;
+  --rl-on-secondary: #ffffff;
+  --rl-secondary-container: #eef2ff;
+  --rl-on-secondary-container: #3730a3;
+  --rl-tertiary: #0f172a;
+  --rl-on-tertiary: #ffffff;
+  --rl-error: #dc2626;
+  --rl-error-container: #fef2f2;
+  --rl-on-error-container: #b91c1c;
+  --rl-success: #059669;
+  --rl-success-container: #ecfdf5;
+  --rl-on-success-container: #047857;
+  --rl-warning: #d97706;
+  --rl-warning-container: #fffbeb;
+  --rl-on-warning-container: #b45309;
+  --rl-surface: #f8f9fb;
+  --rl-surface-lowest: #ffffff;
+  --rl-surface-low: #f1f3f7;
+  --rl-surface-container: #e9ecf2;
+  --rl-surface-high: #e5e7eb;
+  --rl-on-surface: #0f172a;
+  --rl-on-surface-variant: #475569;
+  --rl-outline: #64748b;
+  --rl-outline-variant: #e5e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rl-primary: #6366f1;
+    --rl-on-primary: #ffffff;
+    --rl-primary-container: #312e81;
+    --rl-secondary: #818cf8;
+    --rl-on-secondary: #0b0f19;
+    --rl-secondary-container: #1e1a4d;
+    --rl-on-secondary-container: #c7d2fe;
+    --rl-tertiary: #f1f5f9;
+    --rl-on-tertiary: #0b0f19;
+    --rl-error: #f87171;
+    --rl-error-container: #450a0a;
+    --rl-on-error-container: #fecaca;
+    --rl-success: #34d399;
+    --rl-success-container: #022c22;
+    --rl-on-success-container: #a7f3d0;
+    --rl-warning: #fbbf24;
+    --rl-warning-container: #451a03;
+    --rl-on-warning-container: #fde68a;
+    --rl-surface: #0b0f19;
+    --rl-surface-lowest: #111827;
+    --rl-surface-low: #1a2234;
+    --rl-surface-container: #1f2937;
+    --rl-surface-high: #273246;
+    --rl-on-surface: #f1f5f9;
+    --rl-on-surface-variant: #cbd5e1;
+    --rl-outline: #94a3b8;
+    --rl-outline-variant: #1f2937;
+  }
+}
+
+:root[data-theme="dark"] {
+  --rl-primary: #6366f1;
+  --rl-on-primary: #ffffff;
+  --rl-primary-container: #312e81;
+  --rl-secondary: #818cf8;
+  --rl-on-secondary: #0b0f19;
+  --rl-secondary-container: #1e1a4d;
+  --rl-on-secondary-container: #c7d2fe;
+  --rl-tertiary: #f1f5f9;
+  --rl-on-tertiary: #0b0f19;
+  --rl-error: #f87171;
+  --rl-error-container: #450a0a;
+  --rl-on-error-container: #fecaca;
+  --rl-success: #34d399;
+  --rl-success-container: #022c22;
+  --rl-on-success-container: #a7f3d0;
+  --rl-warning: #fbbf24;
+  --rl-warning-container: #451a03;
+  --rl-on-warning-container: #fde68a;
+  --rl-surface: #0b0f19;
+  --rl-surface-lowest: #111827;
+  --rl-surface-low: #1a2234;
+  --rl-surface-container: #1f2937;
+  --rl-surface-high: #273246;
+  --rl-on-surface: #f1f5f9;
+  --rl-on-surface-variant: #cbd5e1;
+  --rl-outline: #94a3b8;
+  --rl-outline-variant: #1f2937;
+}
+
+@theme inline {
+  --color-primary: var(--rl-primary);
+  --color-on-primary: var(--rl-on-primary);
+  --color-primary-container: var(--rl-primary-container);
+  --color-secondary: var(--rl-secondary);
+  --color-on-secondary: var(--rl-on-secondary);
+  --color-secondary-container: var(--rl-secondary-container);
+  --color-on-secondary-container: var(--rl-on-secondary-container);
+  --color-tertiary: var(--rl-tertiary);
+  --color-on-tertiary: var(--rl-on-tertiary);
+  --color-error: var(--rl-error);
+  --color-error-container: var(--rl-error-container);
+  --color-on-error-container: var(--rl-on-error-container);
+  --color-success: var(--rl-success);
+  --color-success-container: var(--rl-success-container);
+  --color-on-success-container: var(--rl-on-success-container);
+  --color-warning: var(--rl-warning);
+  --color-warning-container: var(--rl-warning-container);
+  --color-on-warning-container: var(--rl-on-warning-container);
+  --color-surface: var(--rl-surface);
+  --color-surface-lowest: var(--rl-surface-lowest);
+  --color-surface-low: var(--rl-surface-low);
+  --color-surface-container: var(--rl-surface-container);
+  --color-surface-high: var(--rl-surface-high);
+  --color-on-surface: var(--rl-on-surface);
+  --color-on-surface-variant: var(--rl-on-surface-variant);
+  --color-outline: var(--rl-outline);
+  --color-outline-variant: var(--rl-outline-variant);
+
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --text-display: 28px;
+  --text-display--line-height: 34px;
+  --text-headline: 20px;
+  --text-headline--line-height: 26px;
+  --text-title: 17px;
+  --text-title--line-height: 23px;
+  --text-title-sm: 15px;
+  --text-title-sm--line-height: 21px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 17px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-mono: 13px;
+  --text-mono--line-height: 18px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--rl-surface);
+    color: var(--rl-on-surface);
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--rl-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-feature-settings: "liga";
+}
+.icon-filled {
+  font-variation-settings: "FILL" 1;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
